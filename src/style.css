@@ -1,0 +1,167 @@
+* { box-sizing:border-box }
+body {
+  margin:0;
+  color:#123364;
+  font:600 16px/1.5 'Nunito Variable',sans-serif;
+  background:linear-gradient(#d9eeff,#f2f9ff);
+  min-height:100dvh;
+}
+header, button, form, #examples { display:flex; align-items:center }
+header {
+  background:white;
+  padding:0 6%;
+  height:76px;
+  gap:10px;
+  box-shadow:0 2px 14px #1850870c;
+}
+strong { font-size:25px; font-weight:950; letter-spacing:-.8px }
+b { color:#1062df; font-weight:inherit }
+svg { width:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+.logo { width:46px }
+button {
+  cursor:pointer;
+  font:800 15px 'Nunito Variable',sans-serif;
+  background:white;
+  color:inherit;
+  border:1px solid #d6e5f8;
+  border-radius:16px;
+  gap:10px;
+  justify-content:center;
+  transition:.18s;
+}
+#reset { margin-left:auto; color:#115dcf; padding:10px 17px; border-radius:24px; background:#f3f8ff }
+#reset:hover, #examples button:hover { background:#edf6ff; border-color:#6baafa; transform:translateY(-2px) }
+main {
+  width:min(920px,94%);
+  margin:clamp(18px,4vh,48px) auto;
+  background:white;
+  border-radius:30px;
+  box-shadow:0 16px 54px #1b65b31c;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  height:min(760px,calc(100dvh - 76px - clamp(36px,8vh,96px)));
+}
+#conversation { overflow:auto; flex:1; display:flex; flex-direction:column }
+#welcome { text-align:center; flex:1 }
+img { display:block; width:100%; height:auto; object-fit:cover; object-position:center bottom }
+h1 { margin:12px 12px 6px; font-size:clamp(26px,3vw,38px); font-weight:950; line-height:1.25; letter-spacing:-1px }
+#welcome p { color:#526987; margin:0 20px; font-size:17px }
+#examples svg { width:38px; padding:8px; color:#1262db; background:#e8f3ff; border-radius:12px }
+#examples button:nth-child(2) svg { color:#af6700; background:#fff1bf }
+#messages { display:grid; gap:18px }
+#messages:not(:empty) { padding:32px 6% }
+#messages p { white-space:pre-wrap; overflow-wrap:anywhere; max-width:85%; margin:0; padding:12px 18px }
+.user { justify-self:end; background:#125fd6; color:white; border-radius:18px 18px 3px 18px }
+footer { padding:14px 6% 32px }
+form { border:2px solid #aed1ff; border-radius:24px; padding:11px 12px 11px 22px; box-shadow:0 5px 20px #195cba10 }
+form:focus-within { border-color:#2374ea }
+textarea { flex:1; min-width:0; resize:none; border:none; outline:none; font:inherit; color:inherit; field-sizing:content; max-height:105px }
+textarea::placeholder { color:#7286a2 }
+#send svg { width:25px }
+#send:hover { background:#ffbc09 }
+#send:disabled { opacity:.5; cursor:wait }
+#status:not(:empty) { text-align:center; font-size:14px; margin-top:8px }
+@media(max-width:800px) {
+}
+@media(max-width:600px) {
+  header { height:64px; padding:0 4%; gap:6px; border-bottom:1px solid #deedff }
+  .logo { width:34px }
+  strong { font-size:19px }
+  #reset { padding:8px; font-size:12px; gap:4px }
+  #reset svg { width:16px }
+  main { width:100%; height:calc(100dvh - 64px); border-radius:0; margin:0 }
+  img { height:44vw }
+  h1 { margin-top:24px }
+  #welcome p { font-size:15px }
+  footer { padding:10px 5% 20px }
+  form { padding:8px 8px 8px 14px }
+}
+#reset { margin-left:0 }
+#review { margin-left:auto; background:#ffcf36; border:0; padding:11px 18px; border-radius:24px }
+#review:hover { background:#ffbf12 }
+dialog { width:min(510px,94%); border:none; border-radius:24px; padding:26px; color:inherit; overflow-wrap:anywhere }
+dialog::backdrop { background:#0d305480; backdrop-filter:blur(3px) }
+#close { float:right; font-size:22px; width:34px; height:34px }
+h2 { margin:0 0 18px; font-size:22px }
+select { font:inherit; color:inherit; background:#eef6ff; border:none; border-radius:10px; padding:8px }
+#topics, small { color:#526987 }
+#exercise { margin:18px 0 }
+#exercise button { width:100%; padding:12px; margin-top:8px }
+#exercise button:enabled:hover { border-color:#1262db }
+#exercise p + button, #exercise h3:only-of-type:first-child + button { background:#1262db; color:white }
+#exercise button:disabled { cursor:default }
+.correct { background:#d8fae8; border-color:#239868 }
+.wrong { background:#ffe6e6; border-color:#dd6363 }
+@media(max-width:600px) {
+  header { padding:0 3% }
+  header strong { font-size:16px; line-height:1.1 }
+  header strong b { display:block }
+  header button { flex-shrink:0 }
+  #review { font-size:12px; padding:9px; gap:4px }
+  #review svg { width:16px }
+  dialog { padding:18px }
+}
+@media(max-width:360px) { header button svg { display:none } }
+.languages { font-size:14px; color:#58708d }
+h1 { letter-spacing:-1.5px; font-size:clamp(24px,3vw,33px) }
+#welcome p { color:#1262db; font-weight:800; font-size:21px }
+#examples { gap:12px; margin-bottom:20px }
+#examples button { flex:1; padding:14px 4px; box-shadow:0 4px 10px #12539708 }
+#examples button[aria-pressed=true] { background:#eaf4ff; border-color:#1464df; box-shadow:0 0 0 1px #1464df }
+#examples small, .user small { display:block; font-size:14px }
+#examples button:last-child svg { color:#ca521b; background:#ffefe4 }
+#warning { background:#fff5d2; color:#774913; border-radius:12px; padding:10px 14px; font-size:14px; margin-bottom:12px }
+#send { border:none; background:#ffce29; padding:12px 16px; border-radius:16px; white-space:nowrap }
+.user small { color:#e1eeff }
+article { background:#f2f7ff; border-radius:18px; padding:20px; overflow-wrap:anywhere; min-width:0 }
+#messages article p { padding:5px 0 16px; max-width:100% }
+article p[lang=ko] { font-size:20px; font-weight:700 }
+article button { background:#115fd5; color:white; padding:10px 14px }
+details { margin-top:16px }
+summary { cursor:pointer; font-weight:800 }
+@media(max-height:820px) and (min-width:601px) {
+  main { margin:14px auto; height:calc(100dvh - 104px) }
+  footer { padding-block:8px 16px }
+  #examples { margin-bottom:12px }
+}
+@media(max-width:740px) {
+  .languages { display:none }
+  #examples { gap:6px; margin-bottom:12px }
+  #examples button { font-size:13px; flex-direction:column; padding:8px 0; gap:4px }
+  #examples small { font-size:13px }
+  #examples svg { width:30px; padding:5px }
+  #send { font-size:12px; padding:12px 8px }
+  #send svg { display:none }
+  textarea { font-size:14px }
+  #messages:not(:empty) { padding:16px 4% }
+  article { padding:14px }
+  article button { font-size:13px }
+}
+@media(max-height:560px) {
+  #examples svg { display:none }
+  #examples button { padding:3px }
+  #warning { font-size:12px; padding:4px }
+  footer { max-height:60dvh; overflow:auto }
+}
+.guide { margin:18px auto 0; max-width:90%; color:#526987; font-size:15px }
+.guide > b:first-child { display:inline-block; border-radius:18px; padding:3px 12px; background:#fff2bf; color:#714b00; margin-bottom:6px }
+#messages { grid-template-columns:minmax(0,1fr) }
+@media(max-width:740px) {
+  textarea { font-size:16px; min-height:48px }
+  footer { padding-bottom:max(12px,env(safe-area-inset-bottom)) }
+  #examples button { min-width:0; word-break:keep-all }
+  article button { width:100% }
+  #warning { font-size:12px }
+}
+#practice { margin:12px auto 0; padding:8px 18px; color:#125fd6; background:#edf6ff }
+#close-practice { float:right; font-size:22px; width:34px; height:34px }
+#practice-content select { width:100%; margin-bottom:12px }
+#practice-content p, article h3, article ol { margin:6px 0 12px }
+article h3 { font-size:16px; color:#125fd6 }
+article ol { padding-left:22px }
+article aside, .note { color:#805009; font-size:14px }
+.actions { display:flex; gap:8px; flex-wrap:wrap }
+.actions button { flex:auto; width:auto; padding:10px 8px }
+.actions button:first-child { background:#ffce29; color:#123364 }
+article [role=status]:not(:empty) { margin-top:8px; font-size:14px }
